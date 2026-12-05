@@ -1,5 +1,9 @@
 # HamExamCanZero
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Platform: Cardputer Zero ARM64](https://img.shields.io/badge/platform-Cardputer%20Zero%20ARM64-234b68.svg)](https://docs.m5stack.com/en/CardputerZero)
+[![Build and test](https://github.com/gregweir/HamExamCanZero/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/gregweir/HamExamCanZero/actions/workflows/build.yml)
+
 HamExamCanZero is a keyboard-only practice app for the Canadian amateur radio exams on the M5Stack Cardputer Zero (C154, C154-V1 and C155 Lite). Version **1.0.0-1**, Debian package **`hamexamcanzero`**, proposed Store share code **`HECZ`**.
 
 | Qualification | Questions in each language | Questions per sitting | Pass | Honours |
@@ -26,7 +30,9 @@ Innovation, Science and Economic Development Canada (ISED) administers the Canad
 
 ## Data and privacy
 
-The app includes both official ISED banks, in English and French, from the verbatim text snapshots in HamExamTrainer. The original downloads and Crown copyright attribution are listed in [data/SOURCES.md](data/SOURCES.md) and [HamExamTrainer’s SOURCES.md](https://github.com/gregweir/HamExamTrainer/blob/master/data/raw/SOURCES.md). The Canadian pools have no figure-dependent questions, so the app is text-only. ISED provides a separate formula and block diagram reference sheet for Basic candidates. [ISED exam generator and reference material](https://ised-isde.canada.ca/site/amateur-radio-operator-certificate-services/en/amateur-radio-exam-generator).
+The bundled English and French Basic and Advanced question text comes from the official banks published by Innovation, Science and Economic Development Canada (ISED) and packaged by the [HamExamTrainer project](https://www.tartanleaf.com/ham-exam-trainer/). The question banks are Crown copyright and are not covered by the app’s MIT licence. See [question bank sources, attribution, and reproduction terms](data/SOURCES.md).
+
+The Canadian pools have no figure-dependent questions, so the app is text-only. ISED provides a separate formula and block diagram reference sheet for Basic candidates. [ISED exam generator and reference material](https://ised-isde.canada.ca/site/amateur-radio-operator-certificate-services/en/amateur-radio-exam-generator).
 
 The installed app runs offline with no accounts, telemetry or network requests. Bookmarks, last results and settings are written atomically to `bookmarks.json`, `results.json` and `settings.json` in `~/.config/hamexamcanzero/` on the system microSD. Active simulations live in memory until submitted. The question banks are read-only.
 
