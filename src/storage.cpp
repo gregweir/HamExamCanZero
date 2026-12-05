@@ -83,6 +83,13 @@ void update_file(const path& file, Update update) {
     }
 }
 
+Settings read_settings(const Json& value) {
+    return {
+        value.value("language", "en") == "fr" ? Language::french : Language::english,
+        value.value("exam", "basic") == "advanced" ? Exam::advanced : Exam::basic,
+    };
+}
+
 std::optional<Result> read_result(const Json& results, Exam exam) {
     const auto stored = results.find(key(exam));
     if (stored == results.end()) return std::nullopt;
@@ -123,8 +130,7 @@ Storage::Storage(path directory) : directory_(std::move(directory)) {
         }
     };
     read("settings.json", [&](const Json& value) {
-        settings_.language = value.value("language", "en") == "fr" ? Language::french : Language::english;
-        settings_.preferred_exam = value.value("exam", "basic") == "advanced" ? Exam::advanced : Exam::basic;
+        settings_ = read_settings(value);
     });
     read("bookmarks.json", [&](const Json& value) {
         for (auto& [exam, ids] : bookmarks_) ids = value.value(key(exam), std::set<std::string>{});
@@ -134,12 +140,21 @@ Storage::Storage(path directory) : directory_(std::move(directory)) {
     });
 }
 
-void Storage::save_settings(Settings settings) {
+void Storage::update_setting(const char* field, const char* next) {
+    Settings settings;
     update_file(directory_ / "settings.json", [&](Json& value) {
-        value["language"] = settings.language == Language::french ? "fr" : "en";
-        value["exam"] = key(settings.preferred_exam);
+        value[field] = next;
+        settings = read_settings(value);
     });
     settings_ = settings;
+}
+
+void Storage::set_language(Language language) {
+    update_setting("language", language == Language::french ? "fr" : "en");
+}
+
+void Storage::set_preferred_exam(Exam exam) {
+    update_setting("exam", key(exam));
 }
 
 void Storage::toggle_bookmark(Exam exam, const std::string& id) {

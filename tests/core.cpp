@@ -74,7 +74,9 @@ int main() try {
     {
         Storage state(path);
         check(state.settings().language == Language::english, "initial language must be English");
-        state.save_settings({Language::french, Exam::advanced});
+        Storage other_preview(path);
+        state.set_language(Language::french);
+        other_preview.set_preferred_exam(Exam::advanced);
         state.toggle_bookmark(Exam::basic, "B-001-001-001");
         state.toggle_bookmark(Exam::advanced, "A-002-003-004");
         state.save_result(Exam::basic, result);
