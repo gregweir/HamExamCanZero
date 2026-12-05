@@ -71,3 +71,26 @@ if(BUILD_TESTING AND USE_DESKTOP)
     add_test(NAME core COMMAND core_test)
     add_test(NAME converter COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/test_converter.py")
 endif()
+
+set(EXAM_FONT "${PROJECT_SOURCE_DIR}/assets/fonts/DejaVuSans-Exam.ttf")
+configure_file(src/fonts.S.in generated/fonts.S @ONLY)
+set_property(SOURCE "${CMAKE_CURRENT_BINARY_DIR}/generated/fonts.S" PROPERTY OBJECT_DEPENDS "${EXAM_FONT}")
+
+add_library(exam_view STATIC src/app.cpp "${CMAKE_CURRENT_BINARY_DIR}/generated/fonts.S")
+target_link_libraries(exam_view PUBLIC exam_core lvgl)
+target_compile_definitions(exam_view PRIVATE HECZ_VERSION="${APP_VERSION}")
+add_executable(hamexamcanzero src/main.cpp src/keyboard.cpp)
+target_link_libraries(hamexamcanzero PRIVATE exam_view)
+target_compile_definitions(hamexamcanzero PRIVATE
+    APP_FRAMEBUFFER_DEVICE="${APP_FRAMEBUFFER_DEVICE}"
+    APP_KEY_INPUT_DEVICE="${APP_KEY_INPUT_DEVICE}")
+foreach(target exam_view hamexamcanzero)
+    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+endforeach()
+
+if(BUILD_TESTING AND USE_DESKTOP)
+    add_executable(preview_test tests/preview.cpp src/keyboard.cpp)
+    target_link_libraries(preview_test PRIVATE exam_view)
+    add_test(NAME preview COMMAND preview_test)
+    set_tests_properties(preview PROPERTIES ENVIRONMENT "SDL_VIDEODRIVER=dummy")
+endif()

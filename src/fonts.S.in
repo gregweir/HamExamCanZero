@@ -1,0 +1,11 @@
+.section .rodata
+.balign 4
+.global exam_font
+exam_font:
+.incbin "@EXAM_FONT@"
+.Lfont_end:
+.balign 4
+.global exam_font_size
+exam_font_size:
+.long .Lfont_end - exam_font
+.section .note.GNU-stack,"",%progbits
