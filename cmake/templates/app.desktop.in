@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+X-App-Version=@APP_VERSION@
+Name=@APP_DISPLAY_NAME@
+Comment=@APP_PACKAGE_DESCRIPTION@
+Exec=/usr/bin/@PROJECT_NAME@
+Icon=share/images/hamexamcanzero.png
+Terminal=false
+Categories=Education;
+StartupNotify=false

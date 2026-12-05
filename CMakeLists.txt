@@ -94,3 +94,7 @@ if(BUILD_TESTING AND USE_DESKTOP)
     add_test(NAME preview COMMAND preview_test)
     set_tests_properties(preview PROPERTIES ENVIRONMENT "SDL_VIDEODRIVER=dummy")
 endif()
+
+if(NOT USE_DESKTOP)
+    include(cmake/cm0-package.cmake)
+endif()
