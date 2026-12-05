@@ -4,6 +4,9 @@
 [![Platform: Cardputer Zero ARM64](https://img.shields.io/badge/platform-Cardputer%20Zero%20ARM64-234b68.svg)](https://docs.m5stack.com/en/CardputerZero)
 [![Build and test](https://github.com/gregweir/HamExamCanZero/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/gregweir/HamExamCanZero/actions/workflows/build.yml)
 
+Copyright (c) 2026 Tartanleaf.com Inc.\
+Developed for Tartanleaf.com by Greg Weir VA1GW
+
 HamExamCanZero is a keyboard-only practice app for the Canadian amateur radio exams on the M5Stack Cardputer Zero (C154, C154-V1 and C155 Lite). Version **1.0.0-1**, Debian package **`hamexamcanzero`**, proposed Store share code **`HECZ`**.
 
 | Qualification | Questions in each language | Questions per sitting | Pass | Honours |
