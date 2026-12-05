@@ -74,6 +74,9 @@ int main(int argc, char** argv) try {
         capture(images, "menu");
         press(SDLK_h);
         check(text("Keyboard help") && text("Main menu"), "main keyboard help");
+        auto* provider = text("Provided by tartanleaf.com");
+        check(provider && lv_obj_get_y(provider) + lv_obj_get_height(provider) <= 30,
+              "provider credit fits in the keyboard help header");
         back();
         down();
         down();

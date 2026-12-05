@@ -506,6 +506,8 @@ void App::render(int scroll_position) {
 
     std::string footer = "F/X Move   Enter Open   Esc Back";
     if (showing_help_) {
+        auto* provider = label(root_, "Provided by tartanleaf.com", 146, 10, 163, small_, dim);
+        lv_obj_set_style_text_align(provider, LV_TEXT_ALIGN_RIGHT, 0);
         render_help();
         footer = "F/X Scroll   H/Esc Close";
     } else if (page_ == Page::study || page_ == Page::exam) {
