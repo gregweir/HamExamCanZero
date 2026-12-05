@@ -1,0 +1,5 @@
+/build/
+/dist/
+/.cache/
+.sconsign.dblite
+__pycache__/
