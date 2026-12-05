@@ -35,7 +35,7 @@ The installed app runs offline with no accounts, telemetry or network requests. 
 For desktop practice, use the free [Ham Exam Trainer](https://www.tartanleaf.com/ham-exam-trainer/). For the RadioBook study path, see [Getting Your License](https://www.tartanleaf.com/radiobook/radiobook-getting-your-license/).
 
 ## Build
-**Installed size: 1,724 KiB (about 1.77 MB)** for the ARM64 package.
+**Installed size: 1,730 KiB (about 1.77 MB)** for the ARM64 package.
 
 The [FlashcardZero](https://github.com/gregweir/FlashcardZero) and [TaskZero](https://github.com/gregweir/TaskZero) workflow uses C++17, LVGL, SDL2 for the desktop preview, and the Cardputer Zero SDK sysroot with the ARM64 GCC cross-compiler. Python 3 runs the converter using the standard library. CMake fetches LVGL, nlohmann/json and, for a fresh ARM64 build, the BSP. The installed package uses the same runtime dependencies as FlashcardZero.
 
@@ -62,6 +62,8 @@ The generated `basic_en.json.gz`, `basic_fr.json.gz`, `advanced_en.json.gz` and 
 AppBuilder reads `app-builder.json` and invokes `scons`, which delegates to CMake. Use the CMake/CI package for the Store because it includes the specified version, launcher metadata, licence files and dependencies. GitHub Actions builds and tests the SDL preview, then uploads the ARM64 package and `SHA256SUMS`. The [Store listing](docs/STORE.md) and [device checklist](docs/DEVICE-TESTS.md) are included.
 
 ## Screenshots
+
+The Canadian launcher icon uses a maple leaf. The matching HamExamUSZero PNG uses stars and stripes. [Canadian icon](packaging/hamexamcanzero.png) · [US icon](packaging/hamexamuszero.png).
 
 Desktop preview at the device’s 320×170 resolution.
 
