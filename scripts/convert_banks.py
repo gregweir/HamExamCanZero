@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import csv
 import gzip
+import io
 import json
 from pathlib import Path
 import re
@@ -16,6 +17,7 @@ BANKS = {
     "advanced": ("amat_adv_quest_delim.txt", "A", 549, 50),
 }
 ID = re.compile(r"[AB]-[0-9]{3}-[0-9]{3}-[0-9]{3}")
+QUOTED = re.compile('"((?:[^"]|"")*)"(?=;|$)')
 HEADER = ["question_id"] + [
     f"{field}_{language}"
     for language in ("english", "french")
@@ -24,17 +26,30 @@ HEADER = ["question_id"] + [
 ]
 
 
+def split_fields(line):
+    raw = line.split(";")
+    parsed = []
+    start = 0
+    while start <= len(line):
+        quoted = QUOTED.match(line, start)
+        if quoted:
+            parsed.append(quoted[1].replace('""', '"'))
+            end = quoted.end()
+        else:
+            end = line.find(";", start)
+            if end == -1:
+                end = len(line)
+            parsed.append(line[start:end])
+        start = end + 1
+
+    # The published RIC files are plain delimited text with literal quotes.
+    # Interpret CSV quoting only when it resolves extra delimiters.
+    recovered = len(raw) > 11 or len(parsed) < len(raw)
+    return (parsed if recovered else raw), recovered
+
+
 def parse_row(line, prefix):
-    line = line.rstrip("\r\n")
-    fields = line.split(";")
-    recovered = len(fields) > 11
-    if recovered:
-        try:
-            fields = next(csv.reader([line], delimiter=";", strict=True))
-        except csv.Error:
-            # The RIC files also use unescaped literal quotes in their text.
-            # Keep those quotes when the line cannot be decoded as CSV.
-            pass
+    fields, recovered = split_fields(line.rstrip("\r\n"))
     if len(fields) < 11:
         raise ValueError("expected an ID and ten text fields")
     if len(fields) > 11:
@@ -98,7 +113,10 @@ def main():
         for exam, pair in banks.items():
             for language, rows in zip(("en", "fr"), pair):
                 data = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-                compressed = gzip.compress(data, compresslevel=9, mtime=0)
+                output = io.BytesIO()
+                with gzip.GzipFile(filename="", fileobj=output, mode="wb", mtime=0) as stream:
+                    stream.write(data)
+                compressed = output.getvalue()
                 destination = args.output / f"{exam}_{language}.json.gz"
                 destination.write_bytes(compressed)
                 over = " (above 60,000-byte target)" if len(compressed) > 60_000 else ""

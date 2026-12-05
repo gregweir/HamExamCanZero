@@ -20,6 +20,19 @@ class ConverterTests(unittest.TestCase):
         self.assertEqual(french["a"], 0)
         self.assertTrue(recovered)
 
+    def test_quoted_semicolon_with_ric_literal_quotes(self):
+        line = ('B-001-002-003;"What; why?";"CQ" followed by an answer;b;c;d;'
+                'Question fr?;un;deux;trois;quatre')
+        _, en, fr, recovered = converter.parse_row(line, "B")
+        self.assertEqual(en["q"], "What; why?")
+        self.assertEqual(en["o"][0], '"CQ" followed by an answer')
+        self.assertEqual(fr["q"], "Question fr?")
+        self.assertTrue(recovered)
+
+    def test_quoted_semicolon_does_not_hide_missing_field(self):
+        with self.assertRaises(ValueError):
+            converter.parse_row('B-001-002-003;"Q; detail";1;2;3;4;Q;1;2;3', "B")
+
     def test_rejoins_extra_tail_pieces(self):
         row = "A-002-003-004;Question?;a;b;c;d;Question?;un;deux;trois;quatre; oui"
         _, _, french, recovered = converter.parse_row(row, "A")
