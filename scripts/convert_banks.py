@@ -114,7 +114,7 @@ def main():
             for language, rows in zip(("en", "fr"), pair):
                 data = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
                 output = io.BytesIO()
-                with gzip.GzipFile(filename="", fileobj=output, mode="wb", mtime=0) as stream:
+                with gzip.GzipFile(filename="", fileobj=output, mode="wb", compresslevel=9, mtime=0) as stream:
                     stream.write(data)
                 compressed = output.getvalue()
                 destination = args.output / f"{exam}_{language}.json.gz"
