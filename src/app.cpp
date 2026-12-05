@@ -360,9 +360,11 @@ std::pair<std::string_view, std::string_view> App::bindings() const {
         case Page::questions: case Page::saved:
             return {"Question list", "F/X or ↑/↓  Move\nEnter  Open question\nEsc  Back"};
         case Page::study:
-            return {"Study", "A–D or 1–4  Choose an option\nF/X or ↑/↓  Scroll up/down\nN  Next question\nM  Toggle bookmark\nEsc  Question list"};
+            return {"Study", "Answer with keys 1–4 or A–D.\nBoth are always accepted.\n"
+                             "F/X or ↑/↓  Scroll up/down\nN  Next   M  Toggle bookmark\nEsc  Question list"};
         case Page::exam:
-            return {"Exam simulation", "A–D or 1–4  Choose or change\nN/P  Next/previous\nF/X or ↑/↓  Scroll up/down\nEsc  Open exam menu"};
+            return {"Exam simulation", "Answer with keys 1–4 or A–D.\nBoth are always accepted.\n"
+                                       "N/P  Next/previous\nF/X or ↑/↓  Scroll up/down\nEsc  Open exam menu"};
         case Page::exam_exit: case Page::review: case Page::submit:
             return {"Exam menu and review", "F/X or ↑/↓  Move\nEnter  Open or confirm row\nEsc  Back"};
         case Page::results: return {"Results", "F/X or ↑/↓  Scroll\nEsc  Qualification menu"};

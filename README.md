@@ -15,6 +15,8 @@ Innovation, Science and Economic Development Canada (ISED) administers the Canad
 - **Simulate exam** samples distinct questions, in proportion to each section's share of the bank, using largest-remainder allocation as in HamExamTrainer. ISED's official generator uses one question per official topic. Answer order is shuffled and stays fixed throughout a sitting. Use the exam menu to review answered questions, submit, or quit. A blank contributes zero marks and remains in the denominator. Results show correct and total counts by section.
 - The main menu shows the last submitted simulation score for each exam. **Last result** reopens its breakdown. **Settings** changes question and answer text to English or French and remembers the most recently selected qualification. English is the initial setting. The interface labels are in English.
 
+In study and exam mode, answer with keys 1–4 or A–D. Both are always accepted.
+
 | Screen | Keys |
 | --- | --- |
 | Any screen | H, Help or F1 opens contextual keyboard help. H or Esc closes it. |

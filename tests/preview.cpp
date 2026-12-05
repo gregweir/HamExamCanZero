@@ -63,6 +63,12 @@ int main(int argc, char** argv) try {
         const auto enter = [&] { press(SDLK_RETURN); };
         const auto back = [&] { press(SDLK_ESCAPE); };
         const auto down = [&] { press(SDLK_x); };
+        const auto check_answer_help = [&] {
+            press(SDLK_h);
+            check(text("Answer with keys 1–4 or A–D.") && text("Both are always accepted."),
+                  "keyboard help explains both answer inputs");
+            back();
+        };
 
         check(text("984 questions") && text("549 questions"), "main shows both bank counts");
         capture(images, "menu");
@@ -84,6 +90,7 @@ int main(int argc, char** argv) try {
         enter();
         enter();
         check(text("découle"), "French accents reach the question view");
+        check_answer_help();
         capture(images, "question-fr");
         const auto scroll = [&] { return lv_obj_get_scroll_y(lv_obj_get_parent(text("découle"))); };
         check(scroll() == 0, "start at top of question");
@@ -123,6 +130,7 @@ int main(int argc, char** argv) try {
         press(SDLK_f);
         enter();
         check(text("1 / 100") && text("0 answered"), "start full Basic exam");
+        check_answer_help();
         capture(images, "simulation");
         constexpr std::array<std::pair<SDL_Keycode, char>, 8> answer_keys{{
             {SDLK_1, 'A'}, {SDLK_b, 'B'}, {SDLK_3, 'C'}, {SDLK_d, 'D'},
