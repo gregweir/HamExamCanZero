@@ -360,9 +360,11 @@ std::pair<std::string_view, std::string_view> App::bindings() const {
         case Page::questions: case Page::saved:
             return {"Question list", "F/X or ↑/↓  Move\nEnter  Open question\nEsc  Back"};
         case Page::study:
-            return {"Study", "1–4  Choose A–D\nF/X or ↑/↓  Scroll up/down\nN  Next question\nB  Toggle bookmark\nEsc  Question list"};
+            return {"Study", "Answer with keys 1–4 or A–D.\nBoth are always accepted.\n"
+                             "F/X or ↑/↓  Scroll up/down\nN  Next   M  Toggle bookmark\nEsc  Question list"};
         case Page::exam:
-            return {"Exam simulation", "1–4  Choose or change A–D\nN/P  Next/previous\nF/X or ↑/↓  Scroll up/down\nEsc  Open exam menu"};
+            return {"Exam simulation", "Answer with keys 1–4 or A–D.\nBoth are always accepted.\n"
+                                       "N/P  Next/previous\nF/X or ↑/↓  Scroll up/down\nEsc  Open exam menu"};
         case Page::exam_exit: case Page::review: case Page::submit:
             return {"Exam menu and review", "F/X or ↑/↓  Move\nEnter  Open or confirm row\nEsc  Back"};
         case Page::results: return {"Results", "F/X or ↑/↓  Scroll\nEsc  Qualification menu"};
@@ -504,16 +506,18 @@ void App::render(int scroll_position) {
 
     std::string footer = "F/X Move   Enter Open   Esc Back";
     if (showing_help_) {
+        auto* provider = label(root_, "Provided by tartanleaf.com", 146, 10, 163, small_, dim);
+        lv_obj_set_style_text_align(provider, LV_TEXT_ALIGN_RIGHT, 0);
         render_help();
         footer = "F/X Scroll   H/Esc Close";
     } else if (page_ == Page::study || page_ == Page::exam) {
         render_card();
-        footer = page_ == Page::study ? "1–4 Answer  F/X Scroll  N Next  B Save" : "1–4 Answer  F/X Scroll  N/P Move  Esc";
+        footer = page_ == Page::study ? "A–D/1–4  F/X Scroll  N Next  M Save" : "A–D/1–4 Answer  F/X Scroll  N/P  Esc";
         const auto& card = cards_[cursor_];
         if (page_ == Page::study && card.selected >= 0) {
             const int right = card.correct(bank_);
             footer = card.selected == right ? "Correct" : "Incorrect  ·  Correct: " + std::string(1, char('A' + right));
-            footer += "  ·  N Next";
+            footer += "  ·  N Next  M Save";
         }
     } else if (page_ == Page::results) {
         render_result();
@@ -525,7 +529,7 @@ void App::render(int scroll_position) {
     } else {
         const auto rows = list_rows();
         if (rows.empty()) {
-            label(body_, page_ == Page::saved ? "No bookmarked questions.\nPress B on a study card to save it."
+            label(body_, page_ == Page::saved ? "No bookmarked questions.\nPress M on a study card to save it."
                                              : "No answers yet. Press Esc to return.",
                   2, 1, content_width - 8, normal_, dim);
         } else {

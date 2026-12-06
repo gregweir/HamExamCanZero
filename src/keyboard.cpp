@@ -27,11 +27,11 @@ Key desktop_key(SDL_Keycode code) {
         case SDLK_h: case SDLK_HELP: case SDLK_F1: return Key::help;
         case SDLK_n: return Key::next;
         case SDLK_p: return Key::previous;
-        case SDLK_b: return Key::bookmark;
-        case SDLK_1: case SDLK_KP_1: return Key::one;
-        case SDLK_2: case SDLK_KP_2: return Key::two;
-        case SDLK_3: case SDLK_KP_3: return Key::three;
-        case SDLK_4: case SDLK_KP_4: return Key::four;
+        case SDLK_m: return Key::bookmark;
+        case SDLK_a: case SDLK_1: case SDLK_KP_1: return Key::one;
+        case SDLK_b: case SDLK_2: case SDLK_KP_2: return Key::two;
+        case SDLK_c: case SDLK_3: case SDLK_KP_3: return Key::three;
+        case SDLK_d: case SDLK_4: case SDLK_KP_4: return Key::four;
         default: return Key::none;
     }
 }
@@ -45,11 +45,11 @@ Key device_key(unsigned code) {
         case KEY_HELP: case KEY_H: case KEY_F1: return Key::help;
         case KEY_N: return Key::next;
         case KEY_P: return Key::previous;
-        case KEY_B: return Key::bookmark;
-        case KEY_1: case KEY_KP1: return Key::one;
-        case KEY_2: case KEY_KP2: return Key::two;
-        case KEY_3: case KEY_KP3: return Key::three;
-        case KEY_4: case KEY_KP4: return Key::four;
+        case KEY_M: return Key::bookmark;
+        case KEY_A: case KEY_1: case KEY_KP1: return Key::one;
+        case KEY_B: case KEY_2: case KEY_KP2: return Key::two;
+        case KEY_C: case KEY_3: case KEY_KP3: return Key::three;
+        case KEY_D: case KEY_4: case KEY_KP4: return Key::four;
         default: return Key::none;
     }
 }

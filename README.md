@@ -9,6 +9,8 @@ Developed for Tartanleaf.com by Greg Weir VA1GW
 
 HamExamCanZero is a keyboard-only practice app for the Canadian amateur radio exams on the M5Stack Cardputer Zero (C154, C154-V1 and C155 Lite). Version **1.0.0-1**, Debian package **`hamexamcanzero`**, proposed Store share code **`HECZ`**.
 
+Provided by [tartanleaf.com](https://tartanleaf.com/).
+
 | Qualification | Questions in each language | Questions per sitting | Pass | Honours |
 | --- | ---: | ---: | ---: | ---: |
 | Basic | 984 | 100 | 70% | 80% |
@@ -18,16 +20,18 @@ Innovation, Science and Economic Development Canada (ISED) administers the Canad
 
 ## Study and simulate
 
-- Open Basic or Advanced, choose **Study by section**, and select a question. An answer reveals the correct option. Press B to save or remove a bookmark. The qualification menu's **Bookmarks** row opens saved questions for that exam.
+- Open Basic or Advanced, choose **Study by section**, and select a question. An answer reveals the correct option. Press M to save or remove a bookmark. The qualification menu's **Bookmarks** row opens saved questions for that exam.
 - **Simulate exam** samples distinct questions, in proportion to each section's share of the bank, using largest-remainder allocation as in HamExamTrainer. ISED's official generator uses one question per official topic. Answer order is shuffled and stays fixed throughout a sitting. Use the exam menu to review answered questions, submit, or quit. A blank contributes zero marks and remains in the denominator. Results show correct and total counts by section.
 - The main menu shows the last submitted simulation score for each exam. **Last result** reopens its breakdown. **Settings** changes question and answer text to English or French and remembers the most recently selected qualification. English is the initial setting. The interface labels are in English.
+
+In study and exam mode, answer with keys 1–4 or A–D. Both are always accepted.
 
 | Screen | Keys |
 | --- | --- |
 | Any screen | H, Help or F1 opens contextual keyboard help. H or Esc closes it. |
 | Menu, settings, sections, question list and bookmarks | F / X or ↑ / ↓ moves up / down. Enter opens the selected row or saves the selected language. Esc goes back or exits from the main menu. |
-| Study card | 1–4 selects A–D. F / X or ↑ / ↓ scrolls up / down by 29 pixels, matching FlashcardZero. B toggles a bookmark. N advances. Esc returns to the list. |
-| Exam card | 1–4 selects or changes A–D. N / P moves next / previous. F / X or ↑ / ↓ scrolls. Esc opens the exam menu. N on the last card opens the exam menu with submission selected. |
+| Study card | A–D or 1–4 selects an option. F / X or ↑ / ↓ scrolls up / down by 29 pixels, matching FlashcardZero. M toggles a bookmark. N advances. Esc returns to the list. |
+| Exam card | A–D or 1–4 selects or changes an option. N / P moves next / previous. F / X or ↑ / ↓ scrolls. Esc opens the exam menu. N on the last card opens the exam menu with submission selected. |
 | Exam menu, answered review and submission confirmation | F / X or ↑ / ↓ moves. Enter opens the selected row, jumps to an answered card or confirms submission. Esc returns to the previous screen. |
 | Results, About and keyboard help | F / X or ↑ / ↓ scrolls. Esc goes back. |
 
@@ -42,7 +46,7 @@ The installed app runs offline with no accounts, telemetry or network requests. 
 For desktop practice, use the free [Ham Exam Trainer](https://www.tartanleaf.com/ham-exam-trainer/). For the RadioBook study path, see [Getting Your License](https://www.tartanleaf.com/radiobook/radiobook-getting-your-license/).
 
 ## Build
-**Installed size: 1,724 KiB (about 1.77 MB)** for the ARM64 package.
+**Installed size: 1,730 KiB (about 1.77 MB)** for the ARM64 package.
 
 The [FlashcardZero](https://github.com/gregweir/FlashcardZero) and [TaskZero](https://github.com/gregweir/TaskZero) workflow uses C++17, LVGL, SDL2 for the desktop preview, and the Cardputer Zero SDK sysroot with the ARM64 GCC cross-compiler. Python 3 runs the converter using the standard library. CMake fetches LVGL, nlohmann/json and, for a fresh ARM64 build, the BSP. The installed package uses the same runtime dependencies as FlashcardZero.
 
@@ -69,6 +73,8 @@ The generated `basic_en.json.gz`, `basic_fr.json.gz`, `advanced_en.json.gz` and 
 AppBuilder reads `app-builder.json` and invokes `scons`, which delegates to CMake. Use the CMake/CI package for the Store because it includes the specified version, launcher metadata, licence files and dependencies. GitHub Actions builds and tests the SDL preview, then uploads the ARM64 package and `SHA256SUMS`. The [Store listing](docs/STORE.md) and [device checklist](docs/DEVICE-TESTS.md) are included.
 
 ## Screenshots
+
+The Canadian launcher icon uses a maple leaf. The matching HamExamUSZero PNG uses stars and stripes. [Canadian icon](packaging/hamexamcanzero.png) · [US icon](packaging/hamexamuszero.png).
 
 Desktop preview at the device’s 320×170 resolution.
 

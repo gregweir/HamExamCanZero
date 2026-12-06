@@ -3,6 +3,7 @@
 #include "src/drivers/sdl/lv_sdl_window.h"
 
 #include <SDL.h>
+#include <array>
 #include <iostream>
 #include <stdexcept>
 #include <unistd.h>
@@ -62,11 +63,20 @@ int main(int argc, char** argv) try {
         const auto enter = [&] { press(SDLK_RETURN); };
         const auto back = [&] { press(SDLK_ESCAPE); };
         const auto down = [&] { press(SDLK_x); };
+        const auto check_answer_help = [&] {
+            press(SDLK_h);
+            check(text("Answer with keys 1–4 or A–D.") && text("Both are always accepted."),
+                  "keyboard help explains both answer inputs");
+            back();
+        };
 
         check(text("984 questions") && text("549 questions"), "main shows both bank counts");
         capture(images, "menu");
         press(SDLK_h);
         check(text("Keyboard help") && text("Main menu"), "main keyboard help");
+        auto* provider = text("Provided by tartanleaf.com");
+        check(provider && lv_obj_get_y(provider) + lv_obj_get_height(provider) <= 30,
+              "provider credit fits in the keyboard help header");
         back();
         down();
         down();
@@ -83,6 +93,7 @@ int main(int argc, char** argv) try {
         enter();
         enter();
         check(text("découle"), "French accents reach the question view");
+        check_answer_help();
         capture(images, "question-fr");
         const auto scroll = [&] { return lv_obj_get_scroll_y(lv_obj_get_parent(text("découle"))); };
         check(scroll() == 0, "start at top of question");
@@ -90,9 +101,10 @@ int main(int argc, char** argv) try {
         check(scroll() == 29, "X scrolls the question by 29 pixels");
         press(SDLK_f);
         check(scroll() == 0, "F scrolls back by 29 pixels");
-        press(SDLK_1);
-        check(text("Correct") || text("Incorrect"), "study reveals the answer");
         press(SDLK_b);
+        check(text("Correct") || text("Incorrect"), "B selects the second option in study");
+        check(Storage(state.name).bookmarks(Exam::basic).empty(), "answering B leaves bookmarks alone");
+        press(SDLK_m);
         check(Storage(state.name).bookmarks(Exam::basic).count("B-001-001-001") == 1, "first bookmark persisted");
         press(SDLK_n);
         check(text("B-001-001-002"), "N advances the study card");
@@ -102,7 +114,7 @@ int main(int argc, char** argv) try {
         enter();
         enter();
         check(!Storage(state.name).bookmarks(Exam::basic).empty(), "bookmark survives changing sections");
-        press(SDLK_b);
+        press(SDLK_m);
         check(Storage(state.name).bookmarks(Exam::basic).size() == 2, "second section bookmark persisted");
         back();
         back();
@@ -113,7 +125,7 @@ int main(int argc, char** argv) try {
         check(text("Saved questions"), "open the bookmark list");
         enter();
         check(text("découle"), "reopen saved question");
-        press(SDLK_b);
+        press(SDLK_m);
         check(Storage(state.name).bookmarks(Exam::basic).size() == 1, "remove a bookmark");
         back();
         back();
@@ -121,8 +133,16 @@ int main(int argc, char** argv) try {
         press(SDLK_f);
         enter();
         check(text("1 / 100") && text("0 answered"), "start full Basic exam");
+        check_answer_help();
         capture(images, "simulation");
-        press(SDLK_2);
+        constexpr std::array<std::pair<SDL_Keycode, char>, 8> answer_keys{{
+            {SDLK_1, 'A'}, {SDLK_b, 'B'}, {SDLK_3, 'C'}, {SDLK_d, 'D'},
+            {SDLK_a, 'A'}, {SDLK_2, 'B'}, {SDLK_c, 'C'}, {SDLK_4, 'D'}
+        }};
+        for (const auto& [key, choice] : answer_keys) {
+            press(key);
+            check(text(std::string("Selected ") + choice), "letter and number keys select the same option");
+        }
         check(text("1 answered") && !text("Correct answer"), "exam hides the answer key");
         press(SDLK_n);
         check(text("2 / 100"), "N advances the exam");
